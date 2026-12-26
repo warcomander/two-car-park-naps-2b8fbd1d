@@ -22,6 +22,9 @@ ENTRY = (
 
 def main() -> None:
     """Write the battery's excuse to /output/entry.txt."""
+    # Guard the gate locally: one line, 1-140 UTF-8 characters.
+    assert 1 <= len(ENTRY) <= 140
+    assert "\n" not in ENTRY
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(ENTRY + "\n")
